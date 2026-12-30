@@ -26,6 +26,8 @@
         activate(tab.getAttribute("aria-controls"));
       });
       tab.addEventListener("keydown", function (ev) {
+        // Leave Alt+Left and Alt+Right to browser history.
+        if (ev.altKey) return;
         var next = null;
         if (ev.key === "ArrowRight") next = tabs[(index + 1) % tabs.length];
         if (ev.key === "ArrowLeft") next = tabs[(index - 1 + tabs.length) % tabs.length];
